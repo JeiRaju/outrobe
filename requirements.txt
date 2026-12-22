@@ -1,0 +1,7 @@
+flatbuffers==26.12.11
+numpy==2.5.5
+onnxruntime==1.32.0
+packaging==26.4
+pillow==13.0.0
+pillow_heif==1.9.0
+protobuf==7.37.1

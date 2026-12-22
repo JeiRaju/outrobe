@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Outrobe</title>
+    <link rel="icon" href="outrobe.ico" />
+    <link rel="preload" href="vendor/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header id="bar">
+      <span class="mark">Outrobe</span>
+      <nav aria-label="Views">
+        <button type="button" data-view="outfit" data-icon="coat-hanger">Outfit</button>
+        <button type="button" data-view="closet" data-icon="dresser">Closet</button>
+        <button type="button" data-view="shop" data-icon="handbag">Shopping</button>
+        <button type="button" data-view="history" data-icon="calendar-dots">History</button>
+      </nav>
+      <div class="right">
+        <button id="place" type="button" data-icon="map-pin"><span id="placeName">Set your town</span></button
+        ><button
+          type="button"
+          data-view="you"
+          data-icon="gear-six"
+          aria-label="Settings"
+          title="Settings"
+        ></button>
+      </div>
+    </header>
+    <main>
+      <section id="v-outfit" class="view" aria-label="Outfit">
+        <div id="day">
+          <div class="seg" role="group" aria-label="Dress for">
+            <button type="button" data-when="today">Today</button
+            ><button type="button" data-when="tomorrow">Tomorrow</button
+            ><button type="button" data-when="own">My own</button>
+          </div>
+          <div id="temp"><strong id="deg">24°</strong><span id="skyIcon"></span></div>
+          <p id="sky"></p>
+          <div id="own" hidden>
+            <label for="ownT">Temperature</label><input id="ownT" type="range" min="-5" max="42" step="1" />
+            <label class="check"><input id="ownR" type="checkbox" /><span>Rain likely</span></label>
+          </div>
+          <div id="occ" role="group" aria-label="Occasion"></div>
+          <button id="suggest" class="primary" type="button" data-icon="sparkle">Suggest an outfit</button>
+          <ul id="why" aria-live="polite"></ul>
+          <button id="tip" type="button" hidden></button>
+        </div>
+        <div id="stage" role="group" aria-label="The outfit. Drag a piece sideways to change it.">
+          <div id="floor"></div>
+        </div>
+        <div id="more">
+          <h3>Also right for this day</h3>
+          <div id="alts"></div>
+        </div>
+        <aside id="look">
+          <div id="rows"></div>
+          <div id="lookInfo">
+            <div id="swatches" aria-hidden="true"></div>
+            <p id="lookRead"></p>
+            <div class="row">
+              <button id="wear" class="dark" type="button">Wear today</button
+              ><button
+                id="shuffle"
+                type="button"
+                data-icon="shuffle"
+                title="Any clean pieces, whatever the weather"
+              >
+                Surprise me
+              </button>
+            </div>
+          </div>
+        </aside>
+      </section>
+      <section id="v-closet" class="view" aria-label="Closet" hidden>
+        <div class="head">
+          <h1>Closet</h1>
+          <input
+            id="find"
+            type="search"
+            placeholder="Find a piece"
+            aria-label="Find a piece"
+            autocomplete="off"
+          /><button id="laundry" type="button" data-icon="washing-machine">Laundry done</button
+          ><button id="openDir" type="button" data-icon="folder-open">Photos folder</button>
+        </div>
+        <div id="add"></div>
+        <p id="addNote" class="muted">
+          Open a folder and put your photos in it, one item per photo. They're cut out and appear here by
+          themselves.
+        </p>
+        <p id="unread" class="warn" role="status"></p>
+        <div id="chips" role="group" aria-label="Show"></div>
+        <div id="grid"></div>
+        <p id="demoNote" class="muted"></p>
+      </section>
+      <section id="v-shop" class="view" aria-label="Shopping" hidden>
+        <div class="head">
+          <h1>Shopping</h1>
+          <p id="shopNote" class="muted"></p>
+        </div>
+        <div class="cols">
+          <div>
+            <h2>Worth adding</h2>
+            <div id="recs"></div>
+          </div>
+          <aside>
+            <section>
+              <h2>Before you buy</h2>
+              <p class="muted">Spotted something? See if your closet needs it.</p>
+              <label class="fld">What is it?<select id="bType"></select></label>
+              <div id="bCol" class="dots" role="group" aria-label="Colour"></div>
+              <div id="bOut" role="status"></div>
+            </section>
+            <section>
+              <h2>What you own</h2>
+              <div id="bal"></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+      <section id="v-you" class="view" aria-label="Settings" hidden>
+        <div class="head"><h1 id="youT">Settings</h1></div>
+        <p id="youLead"></p>
+        <form id="me" novalidate></form>
+        <div id="youEnd" class="row">
+          <button id="meDone" class="primary" type="button">Save and open my closet</button
+          ><button id="meSkip" type="button">Skip for now</button>
+        </div>
+        <div id="youMore">
+          <h2>Closet</h2>
+          <div class="row wrap">
+            <button id="youTown" type="button" data-icon="map-pin">Change town</button
+            ><button id="youDir" type="button" data-icon="folder-open">Open photos folder</button
+            ><button id="youDemo" type="button"></button
+            ><button id="meForget" class="warn" type="button">Forget my details</button>
+          </div>
+        </div>
+      </section>
+      <section id="v-history" class="view" aria-label="History" hidden>
+        <div class="head">
+          <h1 id="month"></h1>
+          <button id="prevM" type="button" data-icon="caret-left" aria-label="Previous month"></button
+          ><button id="nextM" type="button" data-icon="caret-right" aria-label="Next month"></button>
+        </div>
+        <div class="cols">
+          <div id="cal"></div>
+          <aside id="stats"></aside>
+        </div>
+      </section>
+    </main>
+    <dialog id="edit" aria-labelledby="eTitle">
+      <form id="eForm" method="dialog" novalidate>
+        <div class="ePic">
+          <div class="frame"><canvas id="ePrev" width="8" height="8"></canvas></div>
+          <div class="kit">
+            <fieldset>
+              <legend>Cut it out</legend>
+              <div class="tags">
+                <label><input type="radio" name="how" value="auto" /><span>Automatically</span></label>
+                <label><input type="radio" name="how" value="area" /><span>Inside my outline</span></label>
+                <label><input type="radio" name="how" value="hand" /><span>By hand</span></label>
+                <label><input type="radio" name="how" value="colour" /><span>By colour</span></label>
+                <label><input type="radio" name="how" value="keep" /><span>Keep background</span></label>
+              </div>
+            </fieldset>
+            <p id="eMsg" role="status"></p>
+            <div id="eLine" class="row">
+              <button id="eCut" class="dark" type="button">Cut</button
+              ><button id="eUndo" type="button">Undo</button
+              ><button id="eClear" type="button">Start again</button>
+            </div>
+            <label id="eTolRow"
+              >How much to cut away<input id="eTol" type="range" min="0" max="100" step="2" value="50"
+            /></label>
+            <div id="eTouch" class="row">
+              <button id="eRedraw" type="button">Adjust outline</button
+              ><button id="eErase" type="button">Erase</button
+              ><button id="eBack" type="button">Bring back</button
+              ><button id="eUnstroke" type="button">Undo</button
+              ><label id="eSizeRow"
+                >Brush<input id="eBrush" type="range" min="6" max="120" value="34" aria-label="Brush size"
+              /></label>
+            </div>
+          </div>
+        </div>
+        <div class="eBody" id="eBody">
+          <h2 id="eTitle">Edit piece</h2>
+          <label>Name<input id="eName" type="text" maxlength="60" autocomplete="off" /></label>
+          <fieldset>
+            <legend>Category</legend>
+            <div id="eKind" class="seg"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Size</legend>
+            <div class="sizes">
+              <div id="eSizes"></div>
+              <input id="eSize" type="text" maxlength="14" autocomplete="off" aria-label="Size" />
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Made for</legend>
+            <div id="eWho" class="seg"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Warmth</legend>
+            <div id="eWarm" class="seg"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Fit</legend>
+            <div id="eFit" class="seg"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Good for</legend>
+            <div id="eOcc" class="tags"></div>
+          </fieldset>
+          <div class="row end">
+            <button id="eSave" class="primary" type="submit">Save changes</button
+            ><button id="eCancel" type="button">Cancel</button
+            ><button id="eReset" type="button">Undo my edits</button
+            ><button id="eRemove" class="warn" type="button">Remove</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="town" aria-labelledby="tTitle">
+      <form id="tForm" class="eBody" novalidate>
+        <h2 id="tTitle">Where are you dressing for?</h2>
+        <div class="row">
+          <input
+            id="tName"
+            type="search"
+            maxlength="60"
+            placeholder="Town or city"
+            aria-label="Town or city"
+            autocomplete="off"
+          /><button class="primary" type="submit">Search</button>
+        </div>
+        <div id="tList" role="status"></div>
+        <p class="muted">
+          The forecast is free, from
+          <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>. Only the town
+          goes to them, never your clothes or photos.
+        </p>
+        <div class="row">
+          <button id="tOff" type="button">Turn weather off</button
+          ><button id="tClose" type="button">Close</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <div id="closed" role="alert" hidden>
+      <h1>Outrobe has closed</h1>
+      <p>Open it again from its icon, or with Start Outrobe.</p>
+    </div>
+    <script src="vendor/motion.js" defer></script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

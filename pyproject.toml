@@ -1,0 +1,15 @@
+# Settings for the Python tools. The app itself is not installed as a package: see README.md.
+[project]
+name = "outrobe"
+description = "A wardrobe app that runs entirely on your own computer"
+requires-python = ">=3.12"
+dynamic = ["version"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["node_modules"]
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, import order, likely bugs, modern syntax, simplifications
+select = ["E", "W", "F", "I", "B", "UP", "SIM"]

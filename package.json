@@ -1,0 +1,25 @@
+{
+  "name": "outrobe",
+  "version": "1.0.0",
+  "description": "A wardrobe app that runs entirely on your own computer. These packages are only for development: the app itself needs no Node.js.",
+  "private": true,
+  "type": "module",
+  "author": "Jei Pratheesh",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "eslint . && prettier --check .",
+    "format": "eslint --fix . && prettier --write .",
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:browsers": "playwright test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
+  }
+}

@@ -1,0 +1,27 @@
+# Private: the owner's photos, closet, history and profile
+/photos/
+/data/
+
+# Installed or downloaded by install.py
+/.venv/
+/models/
+
+# Shortcuts hold paths that only exist on one computer
+*.lnk
+
+# Python, Node and test leftovers
+__pycache__/
+*.py[cod]
+.ruff_cache/
+node_modules/
+playwright-report/
+test-results/
+
+# Settings, secrets and system files
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

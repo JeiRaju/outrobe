@@ -1,0 +1,7 @@
+# Same line endings for everyone; the Windows start file needs its own
+* text=auto eol=lf
+*.bat text eol=crlf
+*.webp binary
+*.woff2 binary
+*.ico binary
+vendor/** linguist-vendored
